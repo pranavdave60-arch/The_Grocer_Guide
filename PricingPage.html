@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pricing - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 18px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 720px;
+            margin: 0 auto 48px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Pricing Hero */
+        .pricing-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .pricing-hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .pricing-hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Toggle Switch for Billing */
+        .billing-toggle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .billing-option {
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .billing-option.active {
+            color: var(--primary-color);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .save-badge {
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+        }
+
+        /* Pricing Cards Grid */
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 36px 28px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 360px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #eef2f0;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--accent-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .price {
+            margin: 20px 0;
+        }
+
+        .currency {
+            font-size: 1.5rem;
+            vertical-align: top;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .period {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .price-yearly {
+            display: none;
+        }
+
+        .show-yearly .price-monthly {
+            display: none;
+        }
+
+        .show-yearly .price-yearly {
+            display: block;
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 24px 0 32px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--text-soft);
+        }
+
+        .features-list li i {
+            color: var(--primary-color);
+            width: 20px;
+            font-size: 1rem;
+        }
+
+        .features-list li.disabled {
+            color: var(--text-light);
+            opacity: 0.6;
+        }
+
+        .features-list li.disabled i {
+            color: #ccc;
+        }
+
+        .btn-plan {
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            justify-content: center;
+        }
+
+        .btn-plan:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-popular {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-popular:hover {
+            background: #e56a3e;
+            transform: translateY(-2px);
+        }
+
+        /* Enterprise Section */
+        .enterprise-section {
+            background: white;
+            border-radius: 48px;
+            padding: 48px;
+            margin-top: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .enterprise-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--bg-light);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item p {
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .pricing-hero h1 {
+                font-size: 2.4rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            .enterprise-section {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .billing-toggle {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html">Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="#"class="active">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="LoginPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Pricing Hero -->
+    <div class="pricing-hero">
+        <div class="container">
+            <h1>Simple, transparent pricing 🇮🇳</h1>
+            <p>Choose the perfect plan for your cooking journey. Cancel anytime. All prices in Indian Rupees (₹).</p>
+        </div>
+    </div>
+
+    <!-- Billing Toggle -->
+    <div class="container">
+        <div class="billing-toggle">
+            <span class="billing-option active" id="monthlyLabel">Monthly</span>
+            <label class="toggle-switch">
+                <input type="checkbox" id="billingToggle">
+                <span class="slider"></span>
+            </label>
+            <span class="billing-option" id="yearlyLabel">Yearly <span class="save-badge">Save 20%</span></span>
+        </div>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="container">
+        <div class="pricing-grid" id="pricingGrid">
+            <!-- Starter Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Starter</div>
+                <div class="price price-monthly">
+                    <span class="currency">₹</span><span class="amount">0</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="price price-yearly">
+                    <span class="currency">₹</span><span class="amount">0</span>
+                    <span class="period">/year</span>
+                </div>
+                <div class="plan-description">Perfect for getting started with smart meal planning.</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Up to 30 recipes</li>
+                    <li><i class="fas fa-check-circle"></i> Weekly AI meal plan</li>
+                    <li><i class="fas fa-check-circle"></i> Basic grocery list</li>
+                    <li><i class="fas fa-check-circle"></i> Web access only</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> Pantry scanner</li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i> Nutrition insights</li>
+                </ul>
+                <a href="payment.html" class="btn btn-plan">Get Started Free</a>
+            </div>
+
+            <!-- Pro Chef Plan (Popular) -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">🔥 Most Popular</div>
+                <div class="plan-name">Pro Chef</div>
+                <div class="price price-monthly">
+                    <span class="currency">₹</span><span class="amount">299</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="price price-yearly">
+                    <span class="currency">₹</span><span class="amount">2,870</span>
+                    <span class="period">/year (₹239/mo)</span>
+                </div>
+                <div class="plan-description">Unlock AI-powered cooking & advanced features.</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Unlimited recipes & AI plans</li>
+                    <li><i class="fas fa-check-circle"></i> Advanced dietary filters</li>
+                    <li><i class="fas fa-check-circle"></i> Pantry scanner + expiration alerts</li>
+                    <li><i class="fas fa-check-circle"></i> Full nutrition dashboard</li>
+                    <li><i class="fas fa-check-circle"></i> Export to grocery apps</li>
+                    <li><i class="fas fa-check-circle"></i> Priority support</li>
+                </ul>
+                <a href="payment.html" class="btn btn-plan btn-popular">Start 14-day trial</a>
+            </div>
+
+            <!-- Family Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">Family & Shared</div>
+                <div class="price price-monthly">
+                    <span class="currency">₹</span><span class="amount">549</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="price price-yearly">
+                    <span class="currency">₹</span><span class="amount">5,270</span>
+                    <span class="period">/year (₹439/mo)</span>
+                </div>
+                <div class="plan-description">Perfect for households & collaborative cooking.</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Everything in Pro Chef</li>
+                    <li><i class="fas fa-check-circle"></i> Up to 5 family members</li>
+                    <li><i class="fas fa-check-circle"></i> Shared shopping lists (real-time)</li>
+                    <li><i class="fas fa-check-circle"></i> Personalized meal calendars</li>
+                    <li><i class="fas fa-check-circle"></i> Individual dietary profiles</li>
+                    <li><i class="fas fa-check-circle"></i> Premium support</li>
+                </ul>
+                <a href="payment.html" class="btn btn-plan">Choose Family</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enterprise / Custom Plan -->
+    <div class="container">
+        <div class="enterprise-section">
+            <h3><i class="fas fa-building"></i> Need a custom plan for your organization?</h3>
+            <p style="color: var(--text-light); margin: 16px 0;">Restaurants, meal prep services, and large families — contact us for volume discounts and tailored solutions.</p>
+            <a href="ContactPage.html" class="btn" style="background: var(--accent-color);"><i class="fas fa-headset"></i> Contact Sales</a>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently asked questions</h2>
+            <div class="section-subhead">Everything you need to know about our plans and billing.</div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4><i class="fas fa-rupee-sign"></i> Can I switch plans anytime?</h4>
+                    <p>Yes! You can upgrade, downgrade, or cancel your subscription at any time. Changes take effect at the start of the next billing cycle.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fas fa-clock"></i> Is there a free trial?</h4>
+                    <p>Absolutely. The Pro Chef plan comes with a 14-day free trial — no credit card required. Cancel anytime during the trial.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fas fa-globe"></i> Are prices in Indian Rupees?</h4>
+                    <p>Yes, all prices shown are in INR (₹). For international users, we support USD, EUR, and GBP at checkout.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fas fa-users"></i> How does the Family plan work?</h4>
+                    <p>Invite up to 5 members to your household. Everyone can add recipes, suggest meals, and collaborate on shared grocery lists.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fas fa-lock"></i> Is my data secure?</h4>
+                    <p>We use bank-grade encryption to protect your recipes, preferences, and personal information. We never sell your data.</p>
+                </div>
+                <div class="faq-item">
+                    <h4><i class="fas fa-credit-card"></i> What payment methods do you accept?</h4>
+                    <p>We accept all major credit cards, UPI (Google Pay, PhonePe), net banking, and PayPal for international users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table Summary -->
+    <div class="container" style="margin-bottom: 60px;">
+        <div style="background: white; border-radius: 32px; padding: 32px; overflow-x: auto;">
+            <h3 style="margin-bottom: 24px; text-align: center;">Quick feature comparison</h3>
+            <table style="width: 100%; border-collapse: collapse; min-width: 500px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #e2e8e0;">
+                        <th style="text-align: left; padding: 12px;">Feature</th>
+                        <th style="text-align: center; padding: 12px;">Starter</th>
+                        <th style="text-align: center; padding: 12px;">Pro Chef</th>
+                        <th style="text-align: center; padding: 12px;">Family</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #eef2f0;">
+                        <td style="padding: 12px;">Recipe limit</td>
+                        <td style="text-align: center;">30</td>
+                        <td style="text-align: center;">Unlimited</td>
+                        <td style="text-align: center;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eef2f0;">
+                        <td style="padding: 12px;">AI meal plans</td>
+                        <td style="text-align: center;">Weekly</td>
+                        <td style="text-align: center;">Unlimited</td>
+                        <td style="text-align: center;">Unlimited</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eef2f0;">
+                        <td style="padding: 12px;">Grocery list export</td>
+                        <td style="text-align: center;">Manual</td>
+                        <td style="text-align: center;">Auto + Apps</td>
+                        <td style="text-align: center;">Auto + Apps</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #eef2f0;">
+                        <td style="padding: 12px;">Family sharing</td>
+                        <td style="text-align: center;">—</td>
+                        <td style="text-align: center;">—</td>
+                        <td style="text-align: center;">✓ Up to 5</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px;">Priority support</td>
+                        <td style="text-align: center;">—</td>
+                        <td style="text-align: center;">✓</td>
+                        <td style="text-align: center;">✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a><i class="fab fa-facebook-f"></i></a>
+                    <a><i class="fab fa-twitter"></i></a>
+                    <a><i class="fab fa-instagram"></i></a>
+                    <a><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="HomePage.html" style="color:#ccc;">Home</a></li>
+                    <li><a href="Feature.html" style="color:#ccc;">Features</a></li>
+                    <li><a href="How-it-works-Page.html" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="PricingPage.html" style="color:#ccc;">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="PrivacyPolicyPage.html" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="Terms&Services.html" style="color:#ccc;">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem. Prices in INR + applicable taxes.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Billing toggle (Monthly / Yearly)
+    const billingToggle = document.getElementById('billingToggle');
+    const pricingGrid = document.getElementById('pricingGrid');
+    const monthlyLabel = document.getElementById('monthlyLabel');
+    const yearlyLabel = document.getElementById('yearlyLabel');
+
+    function updatePricingDisplay(isYearly) {
+        if (isYearly) {
+            document.body.classList.add('show-yearly');
+            monthlyLabel.classList.remove('active');
+            yearlyLabel.classList.add('active');
+        } else {
+            document.body.classList.remove('show-yearly');
+            monthlyLabel.classList.add('active');
+            yearlyLabel.classList.remove('active');
+        }
+    }
+
+    billingToggle.addEventListener('change', (e) => {
+        updatePricingDisplay(e.target.checked);
+    });
+
+    monthlyLabel.addEventListener('click', () => {
+        if (billingToggle.checked) {
+            billingToggle.checked = false;
+            updatePricingDisplay(false);
+        }
+    });
+
+    yearlyLabel.addEventListener('click', () => {
+        if (!billingToggle.checked) {
+            billingToggle.checked = true;
+            updatePricingDisplay(true);
+        }
+    });
+
+    // Set active nav link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link.innerText.toLowerCase() === 'pricing') {
+            link.classList.add('active');
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Terms of Service - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(46,139,87,0.2);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 28px 0 12px;
+            color: var(--primary-dark);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Terms Hero */
+        .terms-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .terms-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .last-updated {
+            display: inline-block;
+            background: rgba(46,139,87,0.1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* Terms Content */
+        .terms-content {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 48px;
+            margin: 40px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .terms-content ul, .terms-content ol {
+            margin: 16px 0 16px 32px;
+            color: var(--text-light);
+        }
+
+        .terms-content li {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: #f0f9f4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .notice-box {
+            background: #fff8e7;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .effective-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-light);
+            padding: 20px 24px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+        }
+
+        .toc h4 {
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .toc ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+            margin: 0;
+        }
+
+        .toc li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            background: white;
+            border-radius: 40px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .toc li a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .terms-content {
+                padding: 32px 24px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .terms-content {
+                padding: 24px 20px;
+            }
+            .toc ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" >Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="SignupPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Terms Hero -->
+    <div class="terms-hero">
+        <div class="container">
+            <h1>Terms of Service</h1>
+            <p>Please read these terms carefully before using The Grocer's Guide. By accessing or using our service, you agree to be bound by these terms.</p>
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i> Effective Date: June 15, 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Content -->
+    <div class="container">
+        <div class="terms-content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h4><i class="fas fa-list-ul"></i> Quick Navigation</h4>
+                <ul>
+                    <li><a href="#acceptance">1. Acceptance</a></li>
+                    <li><a href="#accounts">2. Accounts</a></li>
+                    <li><a href="#subscriptions">3. Subscriptions</a></li>
+                    <li><a href="#user-content">4. User Content</a></li>
+                    <li><a href="#ai-services">5. AI Services</a></li>
+                    <li><a href="#prohibited">6. Prohibited Uses</a></li>
+                    <li><a href="#termination">7. Termination</a></li>
+                    <li><a href="#disclaimers">8. Disclaimers</a></li>
+                    <li><a href="#limitation">9. Limitation of Liability</a></li>
+                    <li><a href="#governing-law">10. Governing Law</a></li>
+                </ul>
+            </div>
+
+            <div class="notice-box">
+                <i class="fas fa-gavel" style="color: var(--accent-color); font-size: 1.3rem; margin-right: 10px;"></i>
+                <strong>Legal Agreement:</strong> These Terms of Service constitute a legally binding agreement between you and The Grocer's Guide. If you do not agree to all terms, you may not access or use our services.
+            </div>
+
+            <h2 id="acceptance">1. Acceptance of Terms</h2>
+            <p>By creating an account, accessing, or using The Grocer's Guide website, mobile application, and related services (collectively, the "Service"), you acknowledge that you have read, understood, and agree to be bound by these Terms of Service ("Terms"). If you are using the Service on behalf of an organization, you represent and warrant that you have the authority to bind that organization to these Terms.</p>
+
+            <h2 id="accounts">2. User Accounts</h2>
+            <h3>2.1 Account Creation</h3>
+            <p>To access certain features, you must create an account. You agree to provide accurate, current, and complete information during registration and to update it promptly. You are responsible for maintaining the confidentiality of your login credentials and for all activities that occur under your account.</p>
+            
+            <h3>2.2 Age Requirement</h3>
+            <p>You must be at least 13 years old to use the Service. If you are between 13 and 18, you must have parental or legal guardian consent to use the Service.</p>
+            
+            <h3>2.3 Account Security</h3>
+            <p>You agree to notify us immediately of any unauthorized use of your account. We are not liable for any loss or damage arising from your failure to protect your account credentials.</p>
+
+            <div class="highlight-box">
+                <i class="fas fa-shield-alt" style="color: var(--primary-color); font-size: 1.3rem; margin-right: 10px;"></i>
+                <strong>Security Tip:</strong> Use a strong, unique password for your The Grocer's Guide account. We recommend enabling two-factor authentication for added security.
+            </div>
+
+            <h2 id="subscriptions">3. Subscriptions & Payments</h2>
+            <h3>3.1 Free vs Paid Plans</h3>
+            <p>The Grocer's Guide offers both free and paid subscription plans ("Premium Plans"). Free plans include basic features with limitations on recipes and AI plans. Premium Plans unlock unlimited access to advanced features.</p>
+            
+            <h3>3.2 Billing & Auto-Renewal</h3>
+            <p>Premium Plans are billed in advance on a monthly or annual basis, depending on your selection. Subscriptions automatically renew unless you cancel at least 24 hours before the end of the current billing period. You can cancel anytime from your account settings.</p>
+            
+            <h3>3.3 Pricing & Taxes</h3>
+            <p>All prices are in Indian Rupees (₹) and exclude applicable taxes (GST). We reserve the right to change pricing with 30 days' notice. Price changes will not affect your current billing period.</p>
+            
+            <h3>3.4 Refund Policy</h3>
+            <p>We offer a 14-day money-back guarantee for first-time Premium Plan subscribers. If you're not satisfied, contact support within 14 days of purchase for a full refund. No refunds are provided after 14 days or for partial billing periods.</p>
+
+            <h2 id="user-content">4. User Content & Intellectual Property</h2>
+            <h3>4.1 Your Content</h3>
+            <p>You retain all ownership rights to the recipes, ingredients, notes, and other content ("User Content") you submit to the Service. By submitting User Content, you grant The Grocer's Guide a non-exclusive, worldwide, royalty-free license to store, display, and process your content solely to provide and improve the Service.</p>
+            
+            <h3>4.2 Our Intellectual Property</h3>
+            <p>The Service, including its code, design, logos, AI models, and algorithms, is owned by The Grocer's Guide and protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, reverse engineer, or create derivative works of our Service.</p>
+            
+            <h3>4.3 Recipe Sharing</h3>
+            <p>If you choose to share recipes publicly (e.g., in community features), you grant other users permission to view and save those recipes. You may delete shared content at any time.</p>
+
+            <h2 id="ai-services">5. AI-Generated Meal Plans</h2>
+            <p>The Grocer's Guide uses artificial intelligence to generate meal plans and recipe recommendations based on your saved recipes and dietary preferences.</p>
+            <ul>
+                <li><strong>No Medical Advice:</strong> AI-generated meal plans are for informational purposes only and do not constitute medical or nutritional advice. Always consult a qualified professional for dietary decisions, especially if you have medical conditions.</li>
+                <li><strong>Accuracy:</strong> While we strive for accuracy, AI-generated content may occasionally contain errors or omissions. You are responsible for reviewing and adjusting meal plans to meet your needs.</li>
+                <li><strong>Improvement:</strong> We use anonymized, aggregated data to train and improve our AI models. You can opt out of contributing anonymized data in account settings.</li>
+            </ul>
+
+            <div class="notice-box">
+                <i class="fas fa-exclamation-triangle" style="color: var(--accent-color);"></i>
+                <strong>Medical Disclaimer:</strong> The Grocer's Guide is not a medical device or healthcare provider. If you have food allergies, medical conditions, or specific dietary requirements, always verify AI-generated recommendations with a qualified professional.
+            </div>
+
+            <h2 id="prohibited">6. Prohibited Uses</h2>
+            <p>You agree not to misuse the Service. Prohibited activities include:</p>
+            <ul>
+                <li>Uploading illegal, harmful, or infringing content</li>
+                <li>Attempting to bypass security measures or access other users' accounts</li>
+                <li>Using the Service for automated scraping, data mining, or bot activity</li>
+                <li>Interfering with the Service's operation (e.g., DDoS attacks, excessive API requests)</li>
+                <li>Reverse engineering, decompiling, or attempting to extract source code</li>
+                <li>Reselling or redistributing access to the Service without authorization</li>
+                <li>Using the Service to store or share malicious code or harmful content</li>
+            </ul>
+            <p>Violation of these prohibitions may result in immediate account termination and legal action.</p>
+
+            <h2 id="termination">7. Termination</h2>
+            <h3>7.1 Termination by You</h3>
+            <p>You may delete your account at any time from account settings or by contacting support. Upon deletion, your recipes and data will be permanently removed within 30 days.</p>
+            
+            <h3>7.2 Termination by Us</h3>
+            <p>We reserve the right to suspend or terminate your account for violations of these Terms, illegal activity, or extended inactivity. We will provide notice where reasonably possible.</p>
+            
+            <h3>7.3 Effect of Termination</h3>
+            <p>Upon termination, your right to use the Service ceases immediately. No refunds are provided for unused portions of paid subscriptions if termination results from your breach of Terms.</p>
+
+            <h2 id="disclaimers">8. Disclaimers</h2>
+            <p>THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. TO THE FULLEST EXTENT PERMITTED BY LAW, THE GROCER'S GUIDE DISCLAIMS ALL WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
+            <p>WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR FREE OF VIRUSES. YOU ASSUME ALL RISK FOR ANY DAMAGE TO YOUR DEVICE OR DATA ARISING FROM YOUR USE OF THE SERVICE.</p>
+
+            <h2 id="limitation">9. Limitation of Liability</h2>
+            <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE GROCER'S GUIDE AND ITS OFFICERS, DIRECTORS, EMPLOYEES, AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, DATA LOSS, OR BUSINESS INTERRUPTION, ARISING FROM YOUR USE OR INABILITY TO USE THE SERVICE.</p>
+            <p>OUR TOTAL LIABILITY FOR ANY CLAIM ARISING FROM THESE TERMS OR THE SERVICE SHALL NOT EXCEED THE AMOUNT YOU PAID US (IF ANY) DURING THE 12 MONTHS PRIOR TO THE CLAIM, OR ₹500 IF YOU ARE A FREE USER.</p>
+
+            <div class="highlight-box">
+                <i class="fas fa-balance-scale" style="color: var(--primary-color);"></i>
+                <strong>Jurisdictional Variations:</strong> Some jurisdictions do not allow limitations on implied warranties or exclusion of certain damages. In such cases, some limitations may not apply to you.
+            </div>
+
+            <h2 id="governing-law">10. Governing Law & Dispute Resolution</h2>
+            <p>These Terms shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles. Any dispute arising from these Terms or your use of the Service shall be subject to the exclusive jurisdiction of the courts in Porbandar, Gujarat, India.</p>
+            <p>Before filing a lawsuit, you agree to attempt informal resolution by contacting us at <strong>legal@thegroceryguide.com</strong>. If unresolved within 30 days, either party may initiate formal proceedings.</p>
+
+            <h2>11. Modifications to Terms</h2>
+            <p>We may update these Terms from time to time. Material changes will be notified via:</p>
+            <ul>
+                <li>Email to the address associated with your account</li>
+                <li>In-app notification</li>
+                <li>Notice on our website</li>
+            </ul>
+            <p>Your continued use of the Service after changes constitutes acceptance of the updated Terms. If you disagree with changes, you may delete your account.</p>
+
+            <h2>12. Miscellaneous</h2>
+            <ul>
+                <li><strong>Entire Agreement:</strong> These Terms constitute the entire agreement between you and The Grocer's Guide regarding the Service.</li>
+                <li><strong>Severability:</strong> If any provision is found unenforceable, the remaining provisions remain in full force.</li>
+                <li><strong>No Waiver:</strong> Our failure to enforce any right does not waive that right.</li>
+                <li><strong>Assignment:</strong> You may not assign these Terms without our written consent. We may assign them in connection with a merger or acquisition.</li>
+            </ul>
+
+            <h2>13. Contact Information</h2>
+            <p>For questions, complaints, or legal notices regarding these Terms, please contact us:</p>
+            <div class="highlight-box" style="background: var(--bg-light);">
+                <p><strong><i class="fas fa-envelope"></i> Email:</strong> legal@thegroceryguide.com</p>
+                <p><strong><i class="fas fa-phone"></i> Phone:</strong> +91 8320084919 (Legal Dept., Mon-Fri 10 AM-4 PM IST)</p>
+                <p><strong><i class="fas fa-map-marker-alt"></i> Address:</strong> The Grocer's Guide, Attn: Legal, M.G. Road, Porbandar, Gujarat - 360575, India</p>
+            </div>
+
+            <!-- Acknowledgment -->
+            <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #e2e8e0; text-align: center;">
+                <p style="font-size: 0.85rem;">By using The Grocer's Guide, you acknowledge that you have read, understood, and agree to these Terms of Service.</p>
+                <a href="#" class="btn" style="margin-top: 16px;"><i class="fas fa-check-circle"></i> I Accept the Terms</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Home</a></li>
+                    <li><a href="#" style="color:#ccc;">Features</a></li>
+                    <li><a href="#" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="#" style="color:#ccc;">Pricing</a></li>
+                    <li><a href="#" style="color:#ccc;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="#" style="color:#ccc;">Terms of Service</a></li>
+                    <li><a href="#" style="color:#ccc;">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Accept terms button
+    const acceptBtn = document.querySelector('.btn i.fa-check-circle')?.parentElement;
+    if (acceptBtn) {
+        acceptBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Thank you for accepting the Terms of Service. You can review these terms anytime in your account settings.');
+        });
+    }
+
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+</body>
+</html>

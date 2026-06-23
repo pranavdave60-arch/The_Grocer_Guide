@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Privacy Policy - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 18px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(46,139,87,0.2);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 24px 0 12px;
+            color: var(--primary-dark);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Privacy Hero */
+        .privacy-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .privacy-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .last-updated {
+            display: inline-block;
+            background: rgba(46,139,87,0.1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* Privacy Content */
+        .privacy-content {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 48px;
+            margin: 40px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .privacy-content ul, .privacy-content ol {
+            margin: 16px 0 16px 32px;
+            color: var(--text-light);
+        }
+
+        .privacy-content li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: #f0f9f4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .data-table {
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8e0;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(46,139,87,0.05);
+        }
+
+        .cookie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 24px 0;
+        }
+
+        .cookie-card {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #e2e8e0;
+        }
+
+        .cookie-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .privacy-content {
+                padding: 32px 24px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .privacy-content {
+                padding: 24px 20px;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#"class="active">Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="SignupPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Privacy Hero -->
+    <div class="privacy-hero">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p>Your privacy matters to us. Learn how we collect, use, and protect your personal information when you use The Grocer's Guide.</p>
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i> Last Updated: June 5, 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Content -->
+    <div class="container">
+        <div class="privacy-content">
+            <p style="font-size: 1.05rem;">At The Grocer's Guide ("we," "our," or "us"), we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website, mobile application, and services.</p>
+
+            <div class="highlight-box">
+                <i class="fas fa-shield-alt" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 8px; display: inline-block;"></i>
+                <p style="margin-bottom: 0; font-weight: 500;">We believe in data minimalism — we only collect what's necessary to provide you with an exceptional meal planning experience. We never sell your personal data to third parties.</p>
+            </div>
+
+            <h2>1. Information We Collect</h2>
+            <p>We collect several types of information to provide and improve our services:</p>
+            
+            <h3>1.1 Personal Information You Provide</h3>
+            <ul>
+                <li><strong>Account Information:</strong> Name, email address, password (encrypted), and profile preferences when you create an account.</li>
+                <li><strong>Recipe Data:</strong> Recipes you add, edit, or import, including ingredients, cooking instructions, and custom tags.</li>
+                <li><strong>Dietary Preferences:</strong> Information about your dietary restrictions, allergies, and meal preferences to personalize AI recommendations.</li>
+                <li><strong>Payment Information:</strong> When you subscribe to paid plans, payment details are processed securely by our payment partners (Razorpay/Stripe). We do not store full credit card numbers.</li>
+                <li><strong>Communication:</strong> Messages you send to our support team, feedback, and survey responses.</li>
+            </ul>
+
+            <h3>1.2 Automatically Collected Information</h3>
+            <ul>
+                <li><strong>Usage Data:</strong> Pages visited, features used, time spent, and interaction patterns to improve user experience.</li>
+                <li><strong>Device Information:</strong> IP address, browser type, operating system, device identifiers.</li>
+                <li><strong>Cookies & Similar Technologies:</strong> We use cookies to remember your preferences and keep you logged in. You can manage cookie preferences in your browser settings.</li>
+            </ul>
+
+            <div class="data-table">
+                <table>
+                    <thead>
+                        <tr><th>Data Category</th><th>Examples</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Account Data</td><td>Name, Email</td><td>Identity verification, account management</td></tr>
+                        <tr><td>Recipe Data</td><td>Ingredients, instructions</td><td>Personal recipe storage, AI meal planning</td></tr>
+                        <tr><td>Usage Analytics</td><td>Page views, clicks</td><td>Improve features, bug fixes</td></tr>
+                        <tr><td>Cookies</td><td>Session tokens</td><td>Authentication, preferences</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>2. How We Use Your Information</h2>
+            <p>We use your information for the following purposes:</p>
+            <ul>
+                <li><strong>Provide Core Services:</strong> Store and manage your recipes, generate AI meal plans, create grocery lists, and sync across devices.</li>
+                <li><strong>Personalization:</strong> Tailor meal plan recommendations based on your dietary preferences and saved recipes.</li>
+                <li><strong>Improve AI Models:</strong> Anonymized recipe data helps us train our AI to provide better meal suggestions. Individual recipes are never shared publicly.</li>
+                <li><strong>Customer Support:</strong> Respond to your inquiries and resolve technical issues.</li>
+                <li><strong>Security & Fraud Prevention:</strong> Detect and prevent unauthorized access, fraud, and abuse of our services.</li>
+                <li><strong>Legal Compliance:</strong> Comply with applicable laws and regulations.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <i class="fas fa-robot" style="color: var(--primary-color); font-size: 1.3rem; margin-right: 10px;"></i>
+                <strong>AI Training Transparency:</strong> We use aggregated, anonymized recipe data to improve our AI. You can opt out of contributing anonymized data in your account settings.
+            </div>
+
+            <h2>3. How We Share Your Information</h2>
+            <p>We do not sell your personal information. We may share your data in the following limited circumstances:</p>
+            <ul>
+                <li><strong>Service Providers:</strong> Trusted third parties that help us operate (cloud hosting, payment processing, analytics). They are bound by confidentiality agreements.</li>
+                <li><strong>Legal Requirements:</strong> If required by law, court order, or government regulation to protect our rights or the safety of users.</li>
+                <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, we will notify you before your data is transferred.</li>
+                <li><strong>With Your Consent:</strong> We will ask for your explicit consent before sharing your data for any other purpose.</li>
+            </ul>
+
+            <h2>4. Data Security</h2>
+            <p>We implement industry-standard security measures to protect your information:</p>
+            <ul>
+                <li><strong>Encryption:</strong> All data transmitted between your browser and our servers uses TLS 1.3 encryption. Sensitive data (passwords) is hashed using bcrypt.</li>
+                <li><strong>Access Controls:</strong> Only authorized personnel have access to user data, and access is logged and monitored.</li>
+                <li><strong>Regular Audits:</strong> We conduct security assessments and vulnerability scans quarterly.</li>
+                <li><strong>Backup & Recovery:</strong> Your data is backed up daily to secure, encrypted storage.</li>
+            </ul>
+            <p>While we strive to protect your data, no method of transmission over the Internet is 100% secure. We encourage you to use strong, unique passwords for your account.</p>
+
+            <h2>5. Your Rights & Choices</h2>
+            <p>Depending on your location, you may have the following rights regarding your personal data:</p>
+            <ul>
+                <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+                <li><strong>Correction:</strong> Update or correct inaccurate information in your account.</li>
+                <li><strong>Deletion:</strong> Request deletion of your account and associated data (subject to legal retention requirements).</li>
+                <li><strong>Portability:</strong> Request a machine-readable export of your recipes and preferences.</li>
+                <li><strong>Opt-out:</strong> Disable marketing emails or opt out of anonymized data collection for AI training.</li>
+            </ul>
+            <p>To exercise these rights, please contact us at <strong>privacy@thegroceryguide.com</strong> or use the account settings page. We will respond within 30 days.</p>
+
+            <h2>6. Cookies & Tracking Technologies</h2>
+            <p>We use cookies and similar technologies to enhance your experience. Here's how we use them:</p>
+            <div class="cookie-grid">
+                <div class="cookie-card">
+                    <h4><i class="fas fa-key"></i> Essential Cookies</h4>
+                    <p>Required for login, session management, and core functionality. Cannot be disabled.</p>
+                </div>
+                <div class="cookie-card">
+                    <h4><i class="fas fa-chart-line"></i> Analytics Cookies</h4>
+                    <p>Help us understand how users interact with our site to improve features.</p>
+                </div>
+                <div class="cookie-card">
+                    <h4><i class="fas fa-adjust"></i> Preference Cookies</h4>
+                    <p>Remember your language, theme, and display preferences.</p>
+                </div>
+            </div>
+            <p>You can manage cookie preferences through your browser settings. However, disabling essential cookies may affect site functionality.</p>
+
+            <h2>7. Data Retention</h2>
+            <p>We retain your personal data for as long as your account is active. After account deletion:</p>
+            <ul>
+                <li>Recipes and meal plans are permanently deleted within 30 days.</li>
+                <li>Anonymized usage data may be retained for analytics purposes.</li>
+                <li>Backup copies may persist for up to 90 days before full deletion.</li>
+            </ul>
+
+            <h2>8. Children's Privacy</h2>
+            <p>Our services are not directed to children under 13 years of age. We do not knowingly collect personal information from children. If you believe a child has provided us with personal data, please contact us, and we will delete it promptly.</p>
+
+            <h2>9. International Data Transfers</h2>
+            <p>We operate servers in India and the United States. If you are accessing our service from outside these regions, your information may be transferred to and processed in these countries. We ensure appropriate safeguards are in place for such transfers.</p>
+
+            <h2>10. Third-Party Links</h2>
+            <p>Our app may contain links to external websites (e.g., recipe sources, grocery stores). We are not responsible for the privacy practices of these third parties. We encourage you to review their privacy policies.</p>
+
+            <h2>11. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We will notify you of material changes by:</p>
+            <ul>
+                <li>Posting a notice in the app or on our website.</li>
+                <li>Sending an email to the address associated with your account.</li>
+            </ul>
+            <p>The "Last Updated" date at the top indicates when changes were made. Continued use of our services after changes constitutes acceptance of the updated policy.</p>
+
+            <h2>12. Contact Us</h2>
+            <p>If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact our Data Protection Officer:</p>
+            <div class="highlight-box" style="background: var(--bg-light);">
+                <p><strong><i class="fas fa-envelope"></i> Email:</strong> privacy@thegroceryguide.com</p>
+                <p><strong><i class="fas fa-phone"></i> Phone:</strong> +91 8320084919 (Mon-Fri, 10 AM - 6 PM IST)</p>
+                <p><strong><i class="fas fa-map-marker-alt"></i> Address:</strong> The Grocer's Guide, M.G. Road, Porbandar, Gujarat - 360575, India</p>
+            </div>
+
+            <!-- Consent Acknowledgment -->
+            <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #e2e8e0; text-align: center;">
+                <p style="font-size: 0.85rem;">By using The Grocer's Guide, you acknowledge that you have read and understood this Privacy Policy.</p>
+                <a href="#" class="btn" style="margin-top: 16px;"><i class="fas fa-check-circle"></i> I Understand</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Home</a></li>
+                    <li><a href="#" style="color:#ccc;">Features</a></li>
+                    <li><a href="#" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="#" style="color:#ccc;">Pricing</a></li>
+                    <li><a href="#" style="color:#ccc;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="#" style="color:#ccc;">Terms of Service</a></li>
+                    <li><a href="#" style="color:#ccc;">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Consent button functionality
+    const consentBtn = document.querySelector('.btn i.fa-check-circle')?.parentElement;
+    if (consentBtn) {
+        consentBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Thank you for acknowledging our Privacy Policy. You can manage your privacy preferences anytime in your account settings.');
+        });
+    }
+</script>
+</body>
+</html>

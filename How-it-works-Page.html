@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>How It Works - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 18px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 720px;
+            margin: 0 auto 48px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* How It Works Hero */
+        .howitworks-hero {
+            background: linear-gradient(135deg, #eef5f0 0%, #e2f0e8 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .howitworks-hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .howitworks-hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Step by step timeline */
+        .steps-section {
+            background: var(--bg-white);
+        }
+
+        .steps-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-content {
+            flex: 1;
+            background: var(--bg-light);
+            border-radius: var(--border-radius-card);
+            padding: 32px;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .step-content:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(46,139,87,0.2);
+        }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+        }
+
+        .step-content p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .step-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .step-badge {
+            background: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Visual connectors (optional) */
+        .steps-timeline::before {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 40px;
+            bottom: 40px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-color), #cbdcd2);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .steps-timeline::before {
+                left: 30px;
+            }
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            .step-content h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Interactive Demo Mini Section */
+        .interactive-demo {
+            background: linear-gradient(120deg, #f9fefb, #f0f7f2);
+            border-radius: 48px;
+            margin: 40px auto;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .demo-prompt-box {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            margin-top: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .demo-input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin: 24px 0;
+        }
+
+        .demo-input-group input {
+            flex: 2;
+            min-width: 250px;
+            padding: 14px 20px;
+            border: 1.5px solid #e2e8e0;
+            border-radius: 60px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .demo-input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46,139,87,0.1);
+        }
+
+        .demo-output {
+            background: #fefaf5;
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .sample-plan {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .sample-day {
+            background: white;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        /* Feature highlight cards */
+        .tech-highlights {
+            background: var(--bg-light);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .highlight-card {
+            background: white;
+            border-radius: var(--border-radius-card);
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .highlight-icon {
+            background: rgba(46,139,87,0.12);
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .highlight-icon i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            border-radius: 48px;
+            margin: 20px 0 40px;
+            padding: 60px 40px;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section .btn-outline-light {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .cta-section .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* mobile menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .howitworks-hero h1 {
+                font-size: 2.4rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .step-item {
+                gap: 20px;
+            }
+        }
+        @media (max-width: 640px) {
+            .step-content {
+                padding: 24px;
+            }
+            .interactive-demo {
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html" >Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="#"class="active">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="LoginPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <div class="howitworks-hero">
+        <div class="container">
+            <h1>From recipe chaos to effortless cooking 🧑‍🍳</h1>
+            <p>Three intelligent steps that combine your recipes, AI meal planning, and automated grocery lists — so you can cook smarter, waste less.</p>
+        </div>
+    </div>
+
+    <!-- Step-by-step workflow -->
+    <section class="steps-section">
+        <div class="container">
+            <h2>Your journey to a smarter kitchen</h2>
+            <div class="section-subhead">Designed to save time, reduce food waste, and inspire delicious meals every week.</div>
+            <div class="steps-timeline">
+                <!-- Step 1 -->
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-database" style="margin-right: 10px;"></i> Build Your Recipe Vault</h3>
+                        <p>Add your personal or family recipes manually, import from any website, or scan paper recipes with OCR. Our relational database organizes every ingredient, dietary tag, and cooking time — all linked to your profile.</p>
+                        <div class="step-features">
+                            <span class="step-badge"><i class="fas fa-plus-circle"></i> Add/Edit/Delete</span>
+                            <span class="step-badge"><i class="fas fa-tags"></i> Tag by cuisine & diet</span>
+                            <span class="step-badge"><i class="fas fa-chart-line"></i> Nutrition calculator</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-robot" style="margin-right: 10px;"></i> AI Generates Weekly Meal Plan</h3>
+                        <p>Just describe what you're craving: “high protein, no dairy, low carb” or “quick vegan dinners.” Our AI analyzes your saved recipes and builds a 7-day menu tailored to your preferences, portions, and even leftover control.</p>
+                        <div class="step-features">
+                            <span class="step-badge"><i class="fas fa-language"></i> Natural language prompts</span>
+                            <span class="step-badge"><i class="fas fa-leaf"></i> Dietary restriction aware</span>
+                            <span class="step-badge"><i class="fas fa-calendar-week"></i> Drag & drop adjustments</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3><i class="fas fa-shopping-basket" style="margin-right: 10px;"></i> Automated Grocery List & Shopping</h3>
+                        <p>AI extracts and aggregates all ingredients from your meal plan, removing duplicates and organizing by grocery aisle. Sync to your phone, share with family, or export directly to Instacart / Walmart.</p>
+                        <div class="step-features">
+                            <span class="step-badge"><i class="fas fa-list-check"></i> One-click grocery list</span>
+                            <span class="step-badge"><i class="fas fa-mobile-alt"></i> Real-time sync</span>
+                            <span class="step-badge"><i class="fas fa-chart-simple"></i> Pantry-aware suggestions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Interactive Demo: AI Prompt & Grocery List Extraction (mini) -->
+    <div class="container">
+        <div class="interactive-demo">
+            <h2 style="font-size: 1.8rem;">✨ Try the AI magic — live demo</h2>
+            <p style="margin-bottom: 10px;">See how we turn a natural language prompt into a weekly meal plan + grocery list.</p>
+            <div class="demo-prompt-box">
+                <div class="demo-input-group">
+                    <input type="text" id="demoPromptInput" placeholder='e.g., "High protein, no dairy, easy dinners"' value="High protein, no dairy, Mediterranean style">
+                    <button class="btn" id="runDemoBtn"><i class="fas fa-magic"></i> Generate Sample Plan</button>
+                </div>
+                <div id="demoResultArea" class="demo-output">
+                    <p style="text-align: center; color: #5a6e7a;"><i class="fas fa-arrow-up"></i> Enter a prompt above and click generate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Under the hood: Technology highlights -->
+    <section class="tech-highlights">
+        <div class="container">
+            <h2>Behind the smart system</h2>
+            <div class="section-subhead">Relational database, AI ingestion, and real-time extraction — fully integrated.</div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="highlight-icon"><i class="fas fa-database"></i></div>
+                    <h3>Relational DB Mapping</h3>
+                    <p>Users ↔ Recipes ↔ Ingredients are linked via a robust schema. Each recipe belongs to a user, and every ingredient is tracked for automated aggregation.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Semantic Analysis</h3>
+                    <p>Our LLM interprets diet preferences (e.g., “low carb”, “vegan”) and matches to your saved recipe collection — generating a diverse weekly plan.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon"><i class="fas fa-cart-plus"></i></div>
+                    <h3>Smart Grocery Extraction</h3>
+                    <p>Algorithm automatically scans every planned meal, merges quantities, removes duplicates, and builds a database-driven list sorted by category.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ / Helpful tidbits -->
+    <div class="container" style="margin-bottom: 40px;">
+        <div style="background: white; border-radius: 40px; padding: 40px;">
+            <h2 style="text-align: left; margin-bottom: 20px;">Common questions</h2>
+            <div style="display: grid; gap: 24px;">
+                <div>
+                    <h3 style="color: var(--primary-dark);"><i class="fas fa-question-circle"></i> Can I edit the AI-generated meal plan?</h3>
+                    <p style="color: var(--text-light);">Absolutely. Once the AI creates your 7-day plan, you can drag & drop meals, swap recipes, and adjust portions — the grocery list updates in real-time.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-dark);"><i class="fas fa-utensils"></i> What if I have dietary restrictions like gluten-free or keto?</h3>
+                    <p style="color: var(--text-light);">The AI supports any restriction you mention. Just type “low carb, gluten-free” or “vegetarian no soy” — the system filters recipes accordingly.</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-dark);"><i class="fas fa-share-alt"></i> Can I share my grocery list with family?</h3>
+                    <p style="color: var(--text-light);">Yes! Shared plans allow household members to view and edit the same list in real time — perfect for collaborative shopping trips.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="container">
+        <div class="cta-section">
+            <h2>Ready to revolutionize your cooking routine?</h2>
+            <p style="font-size: 1.2rem; margin: 16px 0; opacity: 0.9;">Join thousands of home cooks saving time and reducing waste.</p>
+            <a href="PricingPage.html" class="btn-outline-light btn" style="background: transparent; border: 2px solid white; color: white;"><i class="fas fa-user-plus"></i> Start Free — No credit card</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a><i class="fab fa-facebook-f"></i></a>
+                    <a><i class="fab fa-twitter"></i></a>
+                    <a><i class="fab fa-instagram"></i></a>
+                    <a><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="HomePage.html" style="color:#ccc;">Home</a></li>
+                    <li><a href="Feature.html" style="color:#ccc;">Features</a></li>
+                    <li><a href="How-it-works-Page.html" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="PricingPage.html" style="color:#ccc;">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="PrivacyPolicyPage.html" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="Terms&Services.html" style="color:#ccc;">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle (matching index)
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Interactive AI Demo logic: generate sample plan based on prompt
+    const demoPromptInput = document.getElementById('demoPromptInput');
+    const runDemoBtn = document.getElementById('runDemoBtn');
+    const demoResultArea = document.getElementById('demoResultArea');
+
+    // Sample recipe pool (mimics user saved recipes)
+    const sampleRecipes = [
+        { name: "Lemon Herb Chicken", ingredients: ["chicken breast", "lemon", "rosemary", "garlic"], diet: ["high protein"] },
+        { name: "Mediterranean Quinoa Bowl", ingredients: ["quinoa", "cucumber", "tomato", "feta", "olives"], diet: ["vegetarian"] },
+        { name: "Tofu & Veggie Stir Fry", ingredients: ["tofu", "broccoli", "bell pepper", "soy sauce"], diet: ["high protein", "vegan"] },
+        { name: "Berry Protein Smoothie", ingredients: ["protein powder", "almond milk", "berries", "banana"], diet: ["high protein", "no dairy"] },
+        { name: "Zucchini Noodles Pesto", ingredients: ["zucchini", "basil pesto", "cherry tomatoes", "pine nuts"], diet: ["low carb", "vegetarian"] },
+        { name: "Spicy Chickpea Wrap", ingredients: ["chickpeas", "spinach", "whole wheat wrap", "avocado"], diet: ["high protein", "vegan"] }
+    ];
+
+    function generateMealPlanFromPrompt(prompt) {
+        const lowerPrompt = prompt.toLowerCase();
+        const highProtein = lowerPrompt.includes('high protein') || lowerPrompt.includes('protein');
+        const noDairy = lowerPrompt.includes('no dairy') || lowerPrompt.includes('dairy-free');
+        const lowCarb = lowerPrompt.includes('low carb');
+        
+        let filtered = [...sampleRecipes];
+        if (highProtein) filtered = filtered.filter(r => r.diet.includes('high protein') || r.name.toLowerCase().includes('protein'));
+        if (noDairy) filtered = filtered.filter(r => !r.ingredients.some(i => i.toLowerCase().includes('feta') || i.toLowerCase().includes('milk') || i.toLowerCase().includes('yogurt')));
+        if (lowCarb) filtered = filtered.filter(r => r.name.toLowerCase().includes('zucchini') || r.diet.includes('low carb'));
+        
+        if (filtered.length === 0) filtered = sampleRecipes;
+        
+        const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        const plan = [];
+        for (let i = 0; i < days.length; i++) {
+            const recipe = filtered[i % filtered.length];
+            plan.push({
+                day: days[i],
+                meal: recipe.name,
+                ingredients: [...recipe.ingredients]
+            });
+        }
+        return plan;
+    }
+    
+    function extractGroceryList(plan) {
+        const allIngredients = [];
+        plan.forEach(day => {
+            day.ingredients.forEach(ing => allIngredients.push(ing));
+        });
+        const unique = [...new Map(allIngredients.map(ing => [ing.toLowerCase(), ing])).values()];
+        return unique.slice(0, 12);
+    }
+
+    function updateDemoUI(plan, groceryItems) {
+        const weekHtml = `<div style="margin-bottom: 16px;"><strong><i class="fas fa-calendar-alt"></i> 7-Day AI Plan:</strong></div>
+        <div class="sample-plan">
+            ${plan.map(day => `<div class="sample-day"><strong>${day.day}</strong><br>🍽️ ${day.meal}</div>`).join('')}
+        </div>
+        <div style="margin-top: 24px;"><strong><i class="fas fa-list-check"></i> Extracted Grocery List:</strong></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+            ${groceryItems.map(item => `<span style="background: #e9f3ef; padding: 5px 12px; border-radius: 30px;"><i class="fas fa-seedling"></i> ${item}</span>`).join('')}
+        </div>`;
+        demoResultArea.innerHTML = weekHtml;
+    }
+
+    function handleDemo() {
+        const prompt = demoPromptInput.value.trim();
+        if (!prompt) {
+            demoResultArea.innerHTML = `<p style="color: #d9534f;"><i class="fas fa-exclamation-triangle"></i> Please enter a prompt, e.g., "High protein, vegan"</p>`;
+            return;
+        }
+        const plan = generateMealPlanFromPrompt(prompt);
+        const grocery = extractGroceryList(plan);
+        updateDemoUI(plan, grocery);
+    }
+
+    runDemoBtn.addEventListener('click', handleDemo);
+    // Trigger on load with default
+    handleDemo();
+
+    // set active nav link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link.innerText.toLowerCase() === 'how it works') link.classList.add('active');
+    });
+</script>
+</body>
+</html>

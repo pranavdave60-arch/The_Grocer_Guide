@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Contact Us - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 18px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 720px;
+            margin: 0 auto 48px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Contact Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            margin-top: 20px;
+        }
+
+        /* Contact Info Cards */
+        .info-card {
+            background: white;
+            border-radius: var(--border-radius-card);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(46,139,87,0.12);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .info-icon i {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .info-card p, .info-card a {
+            color: var(--text-light);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .info-card a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links-contact {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links-contact a {
+            width: 42px;
+            height: 42px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .social-links-contact a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Contact Form */
+        .form-card {
+            background: white;
+            border-radius: var(--border-radius-card);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-soft);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8e0;
+            border-radius: var(--border-radius-element);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-white);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46,139,87,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .success-message {
+            background: #e0f2e9;
+            color: var(--primary-dark);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* Map Section */
+        .map-section {
+            background: white;
+        }
+
+        .map-container {
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 400px;
+            background: #e2e8e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        /* FAQ Accordion */
+        .faq-contact {
+            background: var(--bg-light);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .faq-question i {
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-top: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 16px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .contact-hero h1 {
+                font-size: 2.4rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .form-card {
+                padding: 24px;
+            }
+            .info-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html" >Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="#" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="LoginPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+<main>
+    <!-- Contact Hero -->
+    <div class="contact-hero">
+        <div class="container">
+            <h1>We'd love to hear from you 📬</h1>
+            <p>Have questions about meal planning, need help with your account, or want to collaborate? Reach out to our team — we're here to help!</p>
+        </div>
+    </div>
+
+    <!-- Contact Grid -->
+    <section>
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Left Column: Contact Info -->
+                <div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Visit Us</h3>
+                        <p>M.G. Road, Porbandar,<br>Gujarat - 360575, India</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+918320084919">+91 83200 84919</a><br>Mon-Fri, 10 AM - 6 PM IST</p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:grocerguids@gmail.com">grocerguids@gmail.com</a><br>Support: <a href="mailto:support@thegroceryguide.com">support@thegroceryguide.com</a></p>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <h3>Follow Us</h3>
+                        <div class="social-links-contact">
+                            <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form -->
+                <div class="form-card">
+                    <h3>Send us a message</h3>
+                    <div id="formSuccessMsg" class="success-message">
+                        <i class="fas fa-check-circle"></i> Thank you! Your message has been sent. We'll get back to you within 24 hours.
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="fullName" placeholder="Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="emailAddress" placeholder="Enter Your E-mail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    id="phoneNumber"
+                                    placeholder="Phone Number"
+                                    maxlength="10"
+                                    pattern="[0-9]{10}"
+                                    required
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label>Subject *</label>
+                                <select id="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="General Inquiry">General Inquiry</option>
+                                    <option value="Technical Support">Technical Support</option>
+                                    <option value="Billing Question">Billing Question</option>
+                                    <option value="Partnership">Partnership / Collaboration</option>
+                                    <option value="Feature Request">Feature Request</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Message *</label>
+                            <textarea id="message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Find us here</h2>
+            <div class="section-subhead">Visit our headquarters in the heart of Porbandar.</div>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p><strong>The Grocer's Guide</strong><br>M.G. Road, Porbandar, Gujarat - 360575</p>
+                    <p style="font-size: 0.85rem; margin-top: 8px;"><i class="fas fa-clock"></i> Open for visitors by appointment only</p>
+                </div>
+                <!-- In production, embed Google Maps iframe here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-contact">
+        <div class="container">
+            <h2>Frequently asked questions</h2>
+            <div class="section-subhead">Quick answers to common questions before you reach out.</div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I reset my password?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Click on "Login" → "Forgot password" on the login page. You'll receive a reset link via email within minutes.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I cancel my subscription anytime?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! You can cancel or change your plan from your account settings. No hidden fees or long-term contracts.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you offer refunds?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer a 14-day money-back guarantee for all paid plans. Contact support within 14 days of purchase for a full refund.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I delete my account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Go to Settings → Account → Delete Account. Your data will be permanently removed within 7 days.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is my data secure?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We use bank-grade 256-bit encryption for all your recipes and personal information. We never sell your data.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you have a mobile app?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Our mobile-optimized web app works great on all devices. Native iOS and Android apps are coming in Q3 2026!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support CTA -->
+    <div class="container" style="margin-bottom: 60px;">
+        <div style="background: linear-gradient(120deg, #1e6b42 0%, #2e8b57 100%); border-radius: 48px; padding: 48px 40px; text-align: center; color: white;">
+            <h2 style="color: white; margin-bottom: 16px;">Need immediate assistance?</h2>
+            <p style="margin-bottom: 24px; opacity: 0.95;">Our support team is available 24/7 for Pro & Family plan users.</p>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="HomePage.html" style="color:#ccc;">Home</a></li>
+                    <li><a href="Feature.html" style="color:#ccc;">Features</a></li>
+                    <li><a href="How-it-works-Page.html" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="PricingPage.html" style="color:#ccc;">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="PrivacyPolicyPage.html" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="Terms&Services.html" style="color:#ccc;">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Active nav link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link.innerText.toLowerCase() === 'contact') {
+            link.classList.add('active');
+        }
+    });
+
+    // Phone number enforcement
+    const phoneInput = document.getElementById("phoneNumber");
+    phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Contact Form Submission
+    const contactForm = document.getElementById('contactForm');
+    const successMsg = document.getElementById('formSuccessMsg');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Get values
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('emailAddress').value.trim();
+        const phone = document.getElementById('phoneNumber').value.trim();
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value.trim();
+        
+        // Validation
+        if (!fullName || !email || !subject || !message) {
+            alert('Please fill in all required fields (*)');
+            return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^\d{10}$/;
+
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address");
+            return;
+        }
+
+        if (!phonePattern.test(phone)) {
+            alert("Phone number must be exactly 10 digits");
+            return;
+        }
+        
+        // Simulate successful submission
+        successMsg.classList.add('show');
+        contactForm.reset();
+        
+        // Redirect after showing success message
+        setTimeout(() => {
+            window.location.href = "submitresponse.html";
+        }, 1500);
+    });
+
+    // FAQ Accordion functionality
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            item.classList.toggle('active');
+        });
+    });
+</script>
+</body>
+</html>

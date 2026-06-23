@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Features - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 35px -12px rgba(46,139,87,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 18px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        /* ========= GLOBAL ========= */
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .section-subhead {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 720px;
+            margin: 0 auto 48px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-color);
+            border-color: white;
+        }
+
+        /* ========= HEADER (consistent with index) ========= */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(0px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a:first-child {
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* ========= HERO SECTION (features specific) ========= */
+        .features-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 100px 0 70px;
+            border-bottom: 1px solid rgba(46,139,87,0.12);
+        }
+
+        .hero-feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 20px;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+        }
+
+        .hero-visual {
+            flex: 0.8;
+            background: rgba(46,139,87,0.08);
+            border-radius: 48px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-visual i {
+            font-size: 8rem;
+            color: var(--primary-color);
+        }
+
+        /* ========= FEATURE CARDS (detailed) ========= */
+        .features-showcase {
+            background: white;
+        }
+
+        .feature-grid-detailed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .feature-detailed-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 36px 28px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .feature-detailed-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(46,139,87,0.2);
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(46,139,87,0.12);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+
+        .card-icon i {
+            font-size: 2.4rem;
+            color: var(--primary-color);
+        }
+
+        .feature-detailed-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 14px;
+        }
+
+        .feature-detailed-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: var(--text-soft);
+        }
+
+        .feature-list li i {
+            color: var(--primary-color);
+            font-size: 1rem;
+            width: 20px;
+        }
+
+        /* ========= COMPARISON / TABLES ========= */
+        .comparison-section {
+            background: var(--bg-light);
+        }
+
+        .comparison-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px;
+            flex: 1;
+            min-width: 260px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #eef2f0;
+            transition: var(--transition);
+        }
+
+        .plan-card.popular {
+            border-top: 5px solid var(--accent-color);
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+
+        .plan-card h3 {
+            font-size: 1.8rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin: 20px 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .plan-features li {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-plan {
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-plan:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ========= INTEGRATION SECTION ========= */
+        .integration {
+            background: white;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 32px;
+        }
+
+        .integration-badge {
+            background: #f1f5f9;
+            padding: 12px 26px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        /* ========= TESTIMONIAL MINI ========= */
+        .testimonial-mini {
+            background: linear-gradient(120deg, #1e6b42 0%, #2e8b57 100%);
+            color: white;
+            border-radius: 48px;
+            padding: 50px 40px;
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        /* ========= FOOTER ========= */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* ========= RESPONSIVE ========= */
+        @media (max-width: 900px) {
+            .hero-feature-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            section {
+                padding: 60px 0;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .feature-grid-detailed {
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .plan-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        /* mobile menu active dynamic */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+        .close-icon {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html" >Home</a></li>
+                <li><a href="#" class="active">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="LoginPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+<main>
+    <!-- Hero Section for Features -->
+    <div class="features-hero">
+        <div class="container hero-feature-grid">
+            <div class="hero-text">
+                <h1>Everything you need to master your kitchen 🍳</h1>
+                <p>From smart recipe organization to AI-powered grocery lists — we’ve built the ultimate meal planning ecosystem.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>500+</h3><span>Curated recipes</span></div>
+                    <div class="stat-item"><h3>98%</h3><span>Less food waste</span></div>
+                    <div class="stat-item"><h3>4.9★</h3><span>User rating</span></div>
+                </div>
+                <div style="margin-top: 32px;">
+                    <a href="#" class="btn">Explore all features <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <i class="fas fa-utensils"></i>
+                <i class="fas fa-clipboard-list" style="font-size: 3rem; margin-left: 15px;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Features Grid -->
+    <section class="features-showcase">
+        <div class="container">
+            <h2>Powerful features, beautifully simple</h2>
+            <div class="section-subhead">Designed for home cooks, busy families, and health enthusiasts.</div>
+            <div class="feature-grid-detailed">
+                <!-- Recipe Management -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Smart Recipe Hub</h3>
+                    <p>Import from any website, add your family recipes, tag by cuisine, diet, or prep time.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> OCR & manual entry</li>
+                        <li><i class="fas fa-check-circle"></i> Nutrition calculator</li>
+                        <li><i class="fas fa-check-circle"></i> Favorite & collections</li>
+                    </ul>
+                </div>
+                <!-- AI Meal Plan -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI Meal Planner</h3>
+                    <p>Natural language prompts like "low carb, high protein, no eggs" generate weekly menus.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Dietary preferences: vegan, keto, gluten-free</li>
+                        <li><i class="fas fa-check-circle"></i> Portion & leftovers control</li>
+                        <li><i class="fas fa-check-circle"></i> Drag & drop calendar editing</li>
+                    </ul>
+                </div>
+                <!-- Grocery Automation -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-cart-shopping"></i></div>
+                    <h3>Smart Grocery Lists</h3>
+                    <p>One-click shopping list from your meal plan — organized by aisle, with quantity merging.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Real-time sync across devices</li>
+                        <li><i class="fas fa-check-circle"></i> Add custom items manually</li>
+                        <li><i class="fas fa-check-circle"></i> Export to notes / Instacart / Walmart</li>
+                    </ul>
+                </div>
+                <!-- Pantry Manager -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-boxes"></i></div>
+                    <h3>Pantry Tracker</h3>
+                    <p>Keep track of what you already have, reduce duplicate purchases, get expiration alerts.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Barcode scanner (mobile)</li>
+                        <li><i class="fas fa-check-circle"></i> Inventory-based recipe suggestions</li>
+                    </ul>
+                </div>
+                <!-- Nutrition Insights -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Nutrition Dashboard</h3>
+                    <p>Macro & micro tracking across meal plans, weekly summaries, and calorie goals.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Automatic nutrient calculations</li>
+                        <li><i class="fas fa-check-circle"></i> Connect with fitness apps (coming soon)</li>
+                    </ul>
+                </div>
+                <!-- Collaboration -->
+                <div class="feature-detailed-card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>Family & Shared Plans</h3>
+                    <p>Invite household members to edit meal plans, add recipes, and sync grocery lists together.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Real-time collaboration</li>
+                        <li><i class="fas fa-check-circle"></i> Individual dietary profiles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Integrations & ecosystem -->
+    <section class="integration">
+        <div class="container">
+            <h2>Works with your favorite tools</h2>
+            <div class="section-subhead">Seamless integrations to streamline your cooking workflow</div>
+            <div class="badge-group">
+                <div class="integration-badge"><i class="fab fa-google"></i> Google Calendar</div>
+                <div class="integration-badge"><i class="fab fa-apple"></i> Apple Reminders</div>
+                <div class="integration-badge"><i class="fas fa-shopping-basket"></i> Instacart</div>
+                <div class="integration-badge"><i class="fas fa-mobile-alt"></i> Alexa & Siri</div>
+                <div class="integration-badge"><i class="fas fa-chart-simple"></i> Cronometer</div>
+            </div>
+            <div class="testimonial-mini">
+                <i class="fas fa-quote-left" style="font-size: 2rem; opacity: 0.6;"></i>
+                <p style="font-size: 1.2rem; margin: 20px 0 10px;">"My grocery trips are 40% shorter and I never forget ingredients. This tool changed my weekly routine."</p>
+                <span>— Sophie M., Home cook</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:rgb(245, 243, 243)47, 240, 240);">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                  <a><i class="fab fa-facebook-f"></i></a>
+                    <a><i class="fab fa-twitter"></i></a>
+                    <a><i class="fab fa-instagram"></i></a>
+                    <a><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="HomePage.html" style="color:#ccc;">Home</a></li>
+                    <li><a href="Feature.html" style="color:#ccc;">Features</a></li>
+                    <li><a href="How-it-works-Page.html" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="PricingPage.html" style="color:#ccc;">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="PrivacyPolicyPage.html" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="Terms&Services.html" style="color:#ccc;">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                     <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle (compatible with original but extended for features page)
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        } else {
+            navLinks.classList.add('nav-links-mobile');
+            authDiv.classList.add('auth-mobile');
+            navLinks.style.display = 'flex';
+            authDiv.style.display = 'flex';
+        }
+    });
+
+    // Click outside to close mobile menu
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn.contains(event.target) || navLinks.contains(event.target) || authDiv.contains(event.target);
+        if (!isClickInside && navLinks.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Smooth scroll for any anchor (improved)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // active link demo for features (just style)
+    const currentLocation = window.location.href;
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(link => {
+        if (link.innerText.toLowerCase() === 'features') {
+            link.classList.add('active');
+        } else {
+            if (link.classList) link.classList.remove('active');
+        }
+    });
+</script>
+</body>
+</html>

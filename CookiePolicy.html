@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cookie Policy - The Grocer's Guide | Smart Recipe & Grocery Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --accent-light: #ff9a70;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 40px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(46,139,87,0.2);
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 28px 0 12px;
+            color: var(--primary-dark);
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Cookie Policy Hero */
+        .cookie-hero {
+            background: linear-gradient(135deg, #f0f9f4 0%, #e5f5e9 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .cookie-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .last-updated {
+            display: inline-block;
+            background: rgba(46,139,87,0.1);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            color: var(--primary-dark);
+        }
+
+        /* Cookie Content */
+        .cookie-content {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 48px;
+            margin: 40px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cookie-content ul, .cookie-content ol {
+            margin: 16px 0 16px 32px;
+            color: var(--text-light);
+        }
+
+        .cookie-content li {
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: #f0f9f4;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .cookie-table {
+            overflow-x: auto;
+            margin: 24px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-light);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8e0;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(46,139,87,0.05);
+        }
+
+        .cookie-category {
+            margin-bottom: 32px;
+        }
+
+        .cookie-category h3 i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .preference-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 24px 0;
+            border: 1px solid #e2e8e0;
+        }
+
+        .preference-card h4 {
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .toggle-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 56px 0 28px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 28px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .cookie-content {
+                padding: 32px 24px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            section {
+                padding: 40px 0;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .cookie-content {
+                padding: 24px 20px;
+            }
+            .cookie-table {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html" class="active">Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="#">Login</a>
+            <a href="#" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+<main>
+    <!-- Cookie Policy Hero -->
+    <div class="cookie-hero">
+        <div class="container">
+            <h1>Cookie Policy</h1>
+            <p>We use cookies to enhance your experience, analyze site traffic, and personalize content. Learn how we use cookies and how you can control them.</p>
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i> Last Updated: June 15, 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Content -->
+    <div class="container">
+        <div class="cookie-content">
+            <div class="highlight-box">
+                <i class="fas fa-info-circle" style="color: var(--primary-color); font-size: 1.3rem; margin-right: 10px;"></i>
+                <strong>What are cookies?</strong> Cookies are small text files stored on your device when you visit websites. They help us remember your preferences, keep you logged in, and improve your experience on The Grocer's Guide.
+            </div>
+
+            <h2>1. What Cookies We Use</h2>
+            <p>We use the following categories of cookies on The Grocer's Guide:</p>
+
+            <div class="cookie-category">
+                <h3><i class="fas fa-lock"></i> Strictly Necessary Cookies</h3>
+                <p>These cookies are essential for the website to function properly. They enable core functionality such as security, network management, and accessibility. You cannot opt out of these cookies.</p>
+                <div class="cookie-table">
+                    <table>
+                        <thead>
+                            <tr><th>Cookie Name</th><th>Purpose</th><th>Duration</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>session_id</td><td>Maintains your login session</td><td>Session</td></tr>
+                            <tr><td>csrf_token</td><td>Security protection against cross-site request forgery</td><td>Session</td></tr>
+                            <tr><td>auth_token</td><td>Authenticates your identity</td><td>30 days</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cookie-category">
+                <h3><i class="fas fa-sliders-h"></i> Preference Cookies</h3>
+                <p>These cookies remember your settings and preferences, such as language, theme, and dietary filters, to provide a personalized experience.</p>
+                <div class="cookie-table">
+                    <table>
+                        <thead>
+                            <tr><th>Cookie Name</th><th>Purpose</th><th>Duration</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>preferred_language</td><td>Stores your language preference</td><td>1 year</td></tr>
+                            <tr><td>theme_mode</td><td>Remembers light/dark mode preference</td><td>1 year</td></tr>
+                            <tr><td>dietary_filters</td><td>Saves your dietary preferences for AI planning</td><td>1 year</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cookie-category">
+                <h3><i class="fas fa-chart-line"></i> Analytics Cookies</h3>
+                <p>These cookies help us understand how visitors interact with our website by collecting anonymous usage data. This helps us improve features and user experience.</p>
+                <div class="cookie-table">
+                    <table>
+                        <thead>
+                            <tr><th>Cookie Name</th><th>Purpose</th><th>Duration</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>_ga</td><td>Google Analytics - distinguishes unique users</td><td>2 years</td></tr>
+                            <tr><td>_gid</td><td>Google Analytics - distinguishes users</td><td>24 hours</td></tr>
+                            <tr><td>_gat</td><td>Google Analytics - throttles request rate</td><td>1 minute</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cookie-category">
+                <h3><i class="fas fa-ad"></i> Marketing & Advertising Cookies</h3>
+                <p>These cookies track your browsing activity to deliver relevant advertisements and measure campaign effectiveness. We only use these with your explicit consent.</p>
+                <div class="cookie-table">
+                    <table>
+                        <thead>
+                            <tr><th>Cookie Name</th><th>Purpose</th><th>Duration</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>_fbp</td><td>Facebook Pixel - ad targeting</td><td>3 months</td></tr>
+                            <tr><td>_gcl_au</td><td>Google Ads - conversion tracking</td><td>3 months</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h2>2. Your Cookie Preferences</h2>
+            <p>You have the right to choose which cookies we set on your device, except for Strictly Necessary Cookies which are required for core functionality.</p>
+
+            <div class="preference-card">
+                <h4><i class="fas fa-sliders-h"></i> Manage Your Cookie Settings</h4>
+                <p>Use the toggles below to customize your cookie preferences. Your settings will be saved for future visits.</p>
+                
+                <div class="toggle-group">
+                    <span><strong>Strictly Necessary Cookies</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Always active — required for core features</span></span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <span><strong>Preference Cookies</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Remember your settings and preferences</span></span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="preferenceToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <span><strong>Analytics Cookies</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Help us improve the website anonymously</span></span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="analyticsToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-group">
+                    <span><strong>Marketing Cookies</strong><br><span style="font-size: 0.85rem; color: var(--text-light);">Used for personalized advertisements</span></span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="marketingToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div style="margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+                    <button class="btn" id="savePreferencesBtn"><i class="fas fa-save"></i> Save Preferences</button>
+                    <button class="btn btn-outline" id="acceptAllBtn"><i class="fas fa-check-double"></i> Accept All</button>
+                    <button class="btn btn-outline" id="rejectAllBtn"><i class="fas fa-times"></i> Reject Non-Essential</button>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <i class="fas fa-cog" style="color: var(--primary-color);"></i>
+                <strong>Managing Cookies via Browser:</strong> Most web browsers allow you to control cookies through their settings. However, disabling cookies may affect the functionality of our Service. You can typically find cookie controls in your browser's "Settings" or "Preferences" menu.
+            </div>
+
+            <h2>3. Third-Party Cookies</h2>
+            <p>Some cookies are set by third-party services we integrate with to enhance our platform:</p>
+            <ul>
+                <li><strong>Google Analytics:</strong> Helps us analyze website traffic and user behavior. <a href="#" style="color: var(--primary-color);">Learn more about Google's privacy practices</a></li>
+                <li><strong>Razorpay/Stripe:</strong> Payment processing cookies for secure transactions.</li>
+                <li><strong>Facebook Pixel:</strong> Helps measure advertising effectiveness (only with consent).</li>
+                <li><strong>Cloudflare:</strong> Security and performance optimization cookies.</li>
+            </ul>
+            <p>We do not control third-party cookies. Please review the respective privacy policies of these providers for more information.</p>
+
+            <h2>4. How Long Do Cookies Last?</h2>
+            <p>Cookies on our site fall into two categories:</p>
+            <ul>
+                <li><strong>Session Cookies:</strong> Temporary cookies that expire when you close your browser.</li>
+                <li><strong>Persistent Cookies:</strong> Remain on your device for a set period (as indicated in the tables above) or until you manually delete them.</li>
+            </ul>
+
+            <h2>5. Updates to This Cookie Policy</h2>
+            <p>We may update this Cookie Policy from time to time to reflect changes in technology, regulations, or our practices. The "Last Updated" date at the top indicates when changes were made. We encourage you to review this policy periodically.</p>
+
+            <h2>6. Contact Us About Cookies</h2>
+            <p>If you have any questions about our use of cookies or this Cookie Policy, please contact us:</p>
+            <div class="highlight-box" style="background: var(--bg-light);">
+                <p><strong><i class="fas fa-envelope"></i> Email:</strong> privacy@thegroceryguide.com</p>
+                <p><strong><i class="fas fa-phone"></i> Phone:</strong> +91 8320084919</p>
+                <p><strong><i class="fas fa-map-marker-alt"></i> Address:</strong> The Grocer's Guide, M.G. Road, Porbandar, Gujarat - 360575, India</p>
+            </div>
+
+            <!-- Cookie Banner Simulation Note -->
+            <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #e2e8e0; font-size: 0.85rem; text-align: center; color: var(--text-light);">
+                <i class="fas fa-info-circle"></i> By continuing to use The Grocer's Guide, you agree to our use of cookies as described in this policy.
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 style="color:white;">The Grocer's Guide</h3>
+                <p style="color:#ccc;">Your intelligent companion for managing recipes, planning meals, and automating grocery shopping.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Home</a></li>
+                    <li><a href="#" style="color:#ccc;">Features</a></li>
+                    <li><a href="#" style="color:#ccc;">How It Works</a></li>
+                    <li><a href="#" style="color:#ccc;">Pricing</a></li>
+                    <li><a href="#" style="color:#ccc;">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul style="list-style:none;">
+                    <li><a href="#" style="color:#ccc;">Privacy Policy</a></li>
+                    <li><a href="#" style="color:#ccc;">Terms of Service</a></li>
+                    <li><a href="#" style="color:#ccc;">Cookie Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul style="list-style:none; color:#ccc;">
+                    <li><i class="fas fa-envelope"></i> grocerguids@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> M.G.Road Porbandar</li>
+                    <li><i class="fas fa-phone"></i> +91 8320084919</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 The Grocer's Guide. All rights reserved. Smart recipe & grocery ecosystem.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const authDiv = document.getElementById('authButtons');
+
+    function closeMobileMenu() {
+        if (navLinks.classList.contains('nav-links-mobile')) {
+            navLinks.classList.remove('nav-links-mobile');
+            authDiv.classList.remove('auth-mobile');
+            navLinks.style.display = '';
+            authDiv.style.display = '';
+        }
+    }
+
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            } else {
+                navLinks.classList.add('nav-links-mobile');
+                authDiv.classList.add('auth-mobile');
+                navLinks.style.display = 'flex';
+                authDiv.style.display = 'flex';
+            }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+        if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Cookie preference management
+    const preferenceToggle = document.getElementById('preferenceToggle');
+    const analyticsToggle = document.getElementById('analyticsToggle');
+    const marketingToggle = document.getElementById('marketingToggle');
+    const saveBtn = document.getElementById('savePreferencesBtn');
+    const acceptAllBtn = document.getElementById('acceptAllBtn');
+    const rejectAllBtn = document.getElementById('rejectAllBtn');
+
+    // Load saved preferences from localStorage
+    function loadPreferences() {
+        const savedPrefs = localStorage.getItem('cookiePreferences');
+        if (savedPrefs) {
+            const prefs = JSON.parse(savedPrefs);
+            if (preferenceToggle) preferenceToggle.checked = prefs.preferences !== false;
+            if (analyticsToggle) analyticsToggle.checked = prefs.analytics !== false;
+            if (marketingToggle) marketingToggle.checked = prefs.marketing === true;
+        }
+    }
+
+    // Save preferences
+    function savePreferences() {
+        const preferences = {
+            preferences: preferenceToggle?.checked || false,
+            analytics: analyticsToggle?.checked || false,
+            marketing: marketingToggle?.checked || false,
+            timestamp: new Date().toISOString()
+        };
+        localStorage.setItem('cookiePreferences', JSON.stringify(preferences));
+        
+        // Show confirmation message
+        showToast('Cookie preferences saved successfully!', 'success');
+        
+        // In a real implementation, this would also send preferences to the server
+        // and disable/enable actual cookies/tracking scripts
+    }
+
+    function acceptAll() {
+        if (preferenceToggle) preferenceToggle.checked = true;
+        if (analyticsToggle) analyticsToggle.checked = true;
+        if (marketingToggle) marketingToggle.checked = true;
+        savePreferences();
+    }
+
+    function rejectNonEssential() {
+        if (preferenceToggle) preferenceToggle.checked = false;
+        if (analyticsToggle) analyticsToggle.checked = false;
+        if (marketingToggle) marketingToggle.checked = false;
+        savePreferences();
+    }
+
+    function showToast(message, type) {
+        const toast = document.createElement('div');
+        toast.style.position = 'fixed';
+        toast.style.bottom = '20px';
+        toast.style.right = '20px';
+        toast.style.backgroundColor = type === 'success' ? '#2e8b57' : '#ff7b54';
+        toast.style.color = 'white';
+        toast.style.padding = '12px 24px';
+        toast.style.borderRadius = '40px';
+        toast.style.fontSize = '0.9rem';
+        toast.style.zIndex = '9999';
+        toast.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    if (saveBtn) saveBtn.addEventListener('click', savePreferences);
+    if (acceptAllBtn) acceptAllBtn.addEventListener('click', acceptAll);
+    if (rejectAllBtn) rejectAllBtn.addEventListener('click', rejectNonEssential);
+
+    // Load saved preferences on page load
+    loadPreferences();
+</script>
+</body>
+</html>

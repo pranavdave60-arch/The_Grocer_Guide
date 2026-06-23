@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Account Created – The Grocer's Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 32px;
+            --border-radius-element: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef5f0 0%, #dcebe1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* header – consistent with login page */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 78px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .auth-buttons a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .auth-buttons .btn-small {
+            padding: 8px 20px;
+            background: var(--primary-color);
+            border-radius: 40px;
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* main success card */
+        .success-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .success-card {
+            max-width: 560px;
+            width: 100%;
+            background: white;
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-lg);
+            padding: 48px 40px 42px;
+            text-align: center;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .checkmark-circle {
+            width: 96px;
+            height: 96px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            box-shadow: 0 12px 30px rgba(46,139,87,0.25);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+
+        .checkmark-circle i {
+            font-size: 3.6rem;
+            color: white;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-card h1 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .success-card .sub {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .success-card .email-highlight {
+            background: #f0f9f4;
+            padding: 8px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 16px 0 20px;
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        .success-card .email-highlight i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .divider-light {
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 20px auto 24px;
+            border-radius: 10px;
+            opacity: 0.3;
+        }
+
+        .next-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 28px 0 32px;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-light);
+            padding: 14px 18px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            color: var(--text-soft);
+            text-align: left;
+        }
+
+        .step-row i {
+            width: 28px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 6px 18px rgba(46,139,87,0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .footnote {
+            margin-top: 28px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .footnote a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 32px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-simple {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* mobile */
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .success-card {
+                padding: 32px 24px 30px;
+            }
+            .success-card h1 {
+                font-size: 1.8rem;
+            }
+            .step-row {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+            .btn {
+                padding: 12px 24px;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* mobile menu panel – same as login */
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 280px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <a class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="HomePage.html">Home</a></li>
+                <li><a href="Feature.html">Features</a></li>
+                <li><a href="How-it-works-Page.html">How It Works</a></li>
+                <li><a href="PricingPage.html">Pricing</a></li>
+                <li><a href="ContactPage.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons" id="authButtons">
+            <a href="LoginPage.html">Login</a>
+            <a href="SignupPage.html" class="btn-small">Sign Up Free</a>
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<section class="success-section">
+    <div class="success-card">
+        <!-- big check mark -->
+        <div class="checkmark-circle">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <h1>Account created! 🎉</h1>
+        <p class="sub">Welcome to The Grocer's Guide — your smart recipe & grocery ecosystem.</p>
+
+        <!-- dynamic email display (from signup) -->
+        <div class="email-highlight" id="displayEmail">
+            
+        </div>
+
+        <div class="divider-light"></div>
+        <div class="btn-group">
+            <a href="HomePage.html" class="btn btn-outline" id="homeBtn">
+                <i class="fas fa-arrow-right"></i> Go to Dashboard
+            </a>
+            <a href="HomePage.html" class="btn btn-outline" id="homeBtn">
+                <i class="fas fa-home"></i> Home
+            </a>
+        </div>
+
+        <p class="footnote">
+            ⚡ Already have an account? <a href="LoginPage.html">Log in</a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-simple">
+        <p>&copy; 2026 The Grocer's Guide. Smart Recipe & Grocery Planner — AI-powered meal planning & automated grocery lists.</p>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // ----- retrieve email from localStorage (set by signup page) -----
+        const storedEmail = localStorage.getItem('signedUpEmail') || 'demo@thegroceryguide.com';
+        const emailSpan = document.getElementById('userEmailSpan');
+        const emailShortSpan = document.getElementById('emailShort');
+        if (emailSpan) {
+            emailSpan.textContent = storedEmail;
+        }
+        if (emailShortSpan) {
+            // short version for step 1 (first part before @)
+            const shortPart = storedEmail.split('@')[0] || 'user';
+            emailShortSpan.textContent = shortPart;
+        }
+
+        // ----- optional: if user came from signup, we can clear the flag but keep email for session -----
+        // (we keep it for demo continuity)
+
+        // ----- handle button clicks (simulate navigation) -----
+        const dashboardBtn = document.getElementById('goToDashboardBtn');
+        if (dashboardBtn) {
+            dashboardBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // in real app redirect to dashboard; for demo we show a toast
+                const toast = document.createElement('div');
+                toast.style.position = 'fixed';
+                toast.style.bottom = '24px';
+                toast.style.left = '50%';
+                toast.style.transform = 'translateX(-50%)';
+                toast.style.background = '#1e6b42';
+                toast.style.color = 'white';
+                toast.style.padding = '14px 28px';
+                toast.style.borderRadius = '60px';
+                toast.style.fontWeight = '500';
+                toast.style.boxShadow = '0 8px 28px rgba(0,0,0,0.15)';
+                toast.style.zIndex = '9999';
+                toast.innerHTML = '🚀 Redirecting to your dashboard ...';
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html'; // or index
+                }, 1000);
+            });
+        }
+
+        const homeBtn = document.getElementById('homeBtn');
+        if (homeBtn) {
+            homeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'HomePage.html';
+            });
+        }
+
+        // ----- mobile menu toggle (same as login page) -----
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const authDiv = document.getElementById('authButtons');
+
+        function closeMobileMenu() {
+            if (navLinks.classList.contains('nav-links-mobile')) {
+                navLinks.classList.remove('nav-links-mobile');
+                authDiv.classList.remove('auth-mobile');
+                navLinks.style.display = '';
+                authDiv.style.display = '';
+            }
+        }
+
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (navLinks.classList.contains('nav-links-mobile')) {
+                    closeMobileMenu();
+                } else {
+                    navLinks.classList.add('nav-links-mobile');
+                    authDiv.classList.add('auth-mobile');
+                    navLinks.style.display = 'flex';
+                    authDiv.style.display = 'flex';
+                }
+            });
+        }
+
+        document.addEventListener('click', function(event) {
+            const isClickInside = mobileBtn?.contains(event.target) || navLinks?.contains(event.target) || authDiv?.contains(event.target);
+            if (!isClickInside && navLinks?.classList.contains('nav-links-mobile')) {
+                closeMobileMenu();
+            }
+        });
+
+        // if the user is already logged in (from login) we could show a different message, but we keep it generic
+        // optional: if they came from login, we can adjust text? but this page is meant for signup success.
+        // For extra safety, check if user just signed up via session flag
+        const justSignedUp = sessionStorage.getItem('justSignedUp');
+        if (!justSignedUp) {
+            // if page is loaded directly without signup, we can still show but maybe add a note
+            // but we keep the design as "account created"
+        }
+        // set flag to avoid duplicate if they refresh
+        sessionStorage.setItem('justSignedUp', 'true');
+    })();
+</script>
+</body>
+</html>

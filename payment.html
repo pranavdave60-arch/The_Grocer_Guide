@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Secure Checkout - The Grocer's Guide | Complete Your Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2e8b57;
+            --primary-dark: #1e6b42;
+            --primary-light: #4caf50;
+            --accent-color: #ff7b54;
+            --text-dark: #1e2a32;
+            --text-soft: #2c3e44;
+            --text-light: #5a6e7a;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0,0,0,0.04);
+            --shadow-md: 0 12px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.25s ease;
+            --border-radius-card: 28px;
+            --border-radius-element: 16px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #eef5f0 0%, #e0ebe3 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-white);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 6px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .secure-badge i {
+            color: var(--primary-color);
+        }
+
+        /* Payment Main */
+        .payment-section {
+            padding: 40px 0 60px;
+        }
+
+        /* Payment Form Card */
+        .payment-form-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .payment-form-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8e0;
+            flex-wrap: wrap;
+        }
+
+        .method-tab {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: var(--bg-light);
+            border-radius: 60px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .method-tab.active {
+            background: rgba(46,139,87,0.1);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .method-tab i {
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-soft);
+            font-size: 0.85rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: var(--text-light);
+        }
+
+        .input-wrapper input,
+        .input-wrapper select {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            border: 1.5px solid #e2e8e0;
+            border-radius: var(--border-radius-element);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-white);
+            outline: none;
+        }
+
+        .input-wrapper input:focus,
+        .input-wrapper select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46,139,87,0.1);
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .payment-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .payment-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Order Summary Card */
+        .order-summary {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-card);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+
+        .order-summary h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8e0;
+        }
+
+        .plan-details {
+            margin-bottom: 20px;
+        }
+
+        .plan-name-large {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .price-breakdown {
+            margin: 20px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .price-row.total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            border-top: 1px solid #e2e8e0;
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .price-row.total .amount {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .savings-badge {
+            background: #e0f2e9;
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8e0;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            flex-wrap: wrap;
+        }
+
+        /* UPI Section */
+        .upi-section, .netbanking-section {
+            display: none;
+        }
+
+        .upi-section.active, .netbanking-section.active {
+            display: block;
+        }
+
+        .bank-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8e0;
+            border-radius: var(--border-radius-element);
+            font-size: 1rem;
+            background: var(--bg-white);
+            outline: none;
+        }
+
+        /* Success Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .modal-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 0 24px;
+            margin-top: 40px;
+        }
+
+        .footer-simple {
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        @media (max-width: 900px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+            .order-summary {
+                position: static;
+            }
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .payment-form-card {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                width: 92%;
+            }
+            .card-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .method-tab {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+
+        .nav-links-mobile, .auth-mobile {
+            display: flex !important;
+            flex-direction: column;
+            background: white;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+            z-index: 999;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .auth-mobile {
+            top: 260px;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container header-container">
+        <a  class="logo">
+            <i class="fas fa-carrot"></i>
+            The Grocer's Guide
+        </a>
+        <div class="secure-badge">
+            <i class="fas fa-lock"></i> 256-bit SSL Secure
+        </div>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<section class="payment-section">
+    <div class="container">
+        <div class="payment-grid">
+            <!-- Payment Form -->
+            <div class="payment-form-card">
+                <h2><i class="fas fa-credit-card"></i> Complete Payment</h2>
+                <p style="color: var(--text-light); margin-bottom: 20px;">Enter your details to complete subscription</p>
+
+                <!-- Payment Method Tabs -->
+                <div class="payment-methods">
+                    <div class="method-tab active" data-method="card">
+                        <i class="fas fa-credit-card"></i> Credit/Debit Card
+                    </div>
+                    <div class="method-tab" data-method="upi">
+                        <i class="fas fa-qrcode"></i> UPI
+                    </div>
+                    <div class="method-tab" data-method="netbanking">
+                        <i class="fas fa-university"></i> Net Banking
+                    </div>
+                </div>
+
+                <!-- Credit Card Form -->
+                <div id="cardForm" class="payment-method-form active">
+                    <form id="paymentForm">
+                        <div class="form-group">
+                            <label>Cardholder Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="cardName" placeholder="Name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Valid Card Number</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-credit-card"></i>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                        </div>
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-calendar"></i>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="payment-btn">
+                            <i class="fas fa-shield-alt"></i> Pay Securely
+                        </button>
+                    </form>
+                </div>
+
+                <!-- UPI Form -->
+                <div id="upiForm" class="payment-method-form">
+                    <form id="upiFormElement">
+                        <div class="form-group">
+                            <label>UPI ID</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-qrcode"></i>
+                                <input type="text" id="upiId" placeholder="username@okhdfcbank" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="payment-btn">
+                            <i class="fas fa-mobile-alt"></i> Pay with UPI
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Net Banking Form -->
+                <div id="netbankingForm" class="payment-method-form">
+                    <form id="netbankingFormElement">
+                        <div class="form-group">
+                            <label>Select Your Bank</label>
+                            <select id="bankSelect" class="bank-select" required>
+                                <option value="">-- Select Bank --</option>
+                                <option value="sbi">State Bank of India</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                                <option value="kotak">Kotak Mahindra Bank</option>
+                                <option value="yes">Yes Bank</option>
+                                <option value="pnb">Punjab National Bank</option>
+                                <option value="bob">Bank of Baroda</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="payment-btn">
+                            <i class="fas fa-university"></i> Pay via Net Banking
+                        </button>
+                    </form>
+                </div>
+
+                <div class="secure-note">
+                    <i class="fas fa-lock"></i> Your payment info is encrypted and secure
+                    <i class="fas fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+            </div>
+
+            
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-simple">
+        <p>&copy; 2026 The Grocer's Guide. Secure payments powered by RBI-compliant gateways.</p>
+    </div>
+</footer>
+
+<!-- Success Modal -->
+<div id="successModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-check-circle"></i>
+        <h3>Payment Successful! 🎉</h3>
+        <p>Your subscription has been activated. You will receive a confirmation email shortly.</p>
+        <button class="modal-btn" onclick="redirectToDashboard()"> <a href="HomePage.html">Go to Homepage</a></button>
+    </div>
+</div>
+
+<script>
+    // Get plan details from URL parameters (from pricing page)
+    function getPlanFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        const plan = params.get('plan') || 'pro';
+        const billing = params.get('billing') || 'monthly';
+        return { plan, billing };
+    }
+
+    const planData = {
+        starter: { name: 'Starter Plan', monthly: 0, yearly: 0 },
+        pro: { name: 'Pro Chef Plan', monthly: 299, yearly: 2870 },
+        family: { name: 'Family & Shared Plan', monthly: 549, yearly: 5270 }
+    };
+
+    function updateOrderSummary() {
+        const { plan, billing } = getPlanFromURL();
+        const isYearly = billing === 'yearly';
+        const selectedPlan = planData[plan] || planData.pro;
+        
+        document.getElementById('selectedPlanName').innerHTML = selectedPlan.name;
+        document.getElementById('billingPeriodText').innerHTML = isYearly ? 'Yearly billing (Save 20%)' : 'Monthly billing';
+        
+        let basePrice = isYearly ? selectedPlan.yearly : selectedPlan.monthly;
+        let displayPrice = isYearly ? `₹${selectedPlan.yearly.toLocaleString()}/year` : `₹${selectedPlan.monthly}/month`;
+        document.getElementById('planPriceDisplay').innerHTML = displayPrice;
+        
+        let gst = basePrice * 0.18;
+        let total = basePrice + gst;
+        
+        document.getElementById('gstAmount').innerHTML = `₹${gst.toFixed(2)}`;
+        document.getElementById('totalAmount').innerHTML = `₹${total.toFixed(2)}`;
+        
+        if (isYearly && selectedPlan.yearly > 0) {
+            const monthlyEquivalent = (selectedPlan.yearly / 12).toFixed(0);
+            const savings = (selectedPlan.monthly * 12) - selectedPlan.yearly;
+            document.getElementById('savingsBadge').style.display = 'inline-block';
+            document.getElementById('savingsBadge').innerHTML = `<i class="fas fa-tag"></i> Save ₹${savings}/year (₹${monthlyEquivalent}/mo equivalent)`;
+        } else {
+            document.getElementById('savingsBadge').style.display = 'none';
+        }
+    }
+
+    // Card number formatting
+    const cardInput = document.getElementById('cardNumber');
+    if (cardInput) {
+        cardInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            if (value.length > 16) value = value.slice(0, 16);
+            let formatted = value.replace(/(\d{4})/g, '$1 ').trim();
+            e.target.value = formatted;
+        });
+    }
+
+    // Expiry date formatting
+    const expiryInput = document.getElementById('expiryDate');
+    if (expiryInput) {
+        expiryInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\//g, '');
+            if (value.length > 4) value = value.slice(0, 4);
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2);
+            }
+            e.target.value = value;
+        });
+    }
+
+    // CVV: numbers only
+    const cvvInput = document.getElementById('cvv');
+    if (cvvInput) {
+        cvvInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        });
+    }
+
+    // Payment method switching
+    const methodTabs = document.querySelectorAll('.method-tab');
+    const forms = {
+        card: document.getElementById('cardForm'),
+        upi: document.getElementById('upiForm'),
+        netbanking: document.getElementById('netbankingForm')
+    };
+
+    methodTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            methodTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const method = tab.dataset.method;
+            Object.keys(forms).forEach(key => {
+                forms[key].classList.remove('active');
+            });
+            forms[method].classList.add('active');
+        });
+    });
+
+    // Validate card details (basic client-side)
+    function validateCardDetails() {
+        const cardName = document.getElementById('cardName')?.value.trim();
+        const cardNumber = document.getElementById('cardNumber')?.value.replace(/\s/g, '');
+        const expiry = document.getElementById('expiryDate')?.value;
+        const cvv = document.getElementById('cvv')?.value;
+
+        if (!cardName) {
+            alert('Please enter cardholder name');
+            return false;
+        }
+        if (!cardNumber || cardNumber.length < 15) {
+            alert('Please enter a valid card number');
+            return false;
+        }
+        if (!expiry || expiry.length < 5) {
+            alert('Please enter valid expiry date (MM/YY)');
+            return false;
+        }
+        const expiryParts = expiry.split('/');
+        if (expiryParts.length !== 2) {
+            alert('Please use MM/YY format');
+            return false;
+        }
+        const month = parseInt(expiryParts[0]);
+        const year = parseInt('20' + expiryParts[1]);
+        const now = new Date();
+        const currentYear = now.getFullYear();
+        const currentMonth = now.getMonth() + 1;
+        if (month < 1 || month > 12 || year < currentYear || (year === currentYear && month < currentMonth)) {
+            alert('Card has expired or invalid date');
+            return false;
+        }
+        if (!cvv || cvv.length < 3) {
+            alert('Please enter valid CVV');
+            return false;
+        }
+        return true;
+    }
+
+    // Process payment and show modal
+    function processPayment(amount, planName, billingCycle) {
+        const modal = document.getElementById('successModal');
+        modal.classList.add('active');
+        
+        // Store payment info in localStorage
+        localStorage.setItem('subscriptionActive', 'true');
+        localStorage.setItem('subscriptionPlan', planName);
+        localStorage.setItem('subscriptionBilling', billingCycle);
+        localStorage.setItem('subscriptionAmount', amount);
+        localStorage.setItem('subscriptionDate', new Date().toISOString());
+    }
+
+    // Get total amount from order summary
+    function getTotalAmount() {
+        const totalSpan = document.getElementById('totalAmount');
+        return totalSpan.innerText.replace('₹', '');
+    }
+
+    // Handle Credit Card Payment
+    const paymentForm = document.getElementById('paymentForm');
+    if (paymentForm) {
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (validateCardDetails()) {
+                const { plan, billing } = getPlanFromURL();
+                const selectedPlan = planData[plan] || planData.pro;
+                const amount = billing === 'yearly' ? selectedPlan.yearly : selectedPlan.monthly;
+                const planName = selectedPlan.name;
+                const billingCycle = billing === 'yearly' ? 'Yearly' : 'Monthly';
+                processPayment(amount, planName, billingCycle);
+            }
+        });
+    }
+
+    // UPI Payment
+    const upiForm = document.getElementById('upiFormElement');
+    if (upiForm) {
+        upiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const upiId = document.getElementById('upiId')?.value.trim();
+            if (!upiId || !upiId.includes('@')) {
+                alert('Please enter a valid UPI ID (e.g., username@okhdfcbank)');
+                return;
+            }
+            const { plan, billing } = getPlanFromURL();
+            const selectedPlan = planData[plan] || planData.pro;
+            const amount = billing === 'yearly' ? selectedPlan.yearly : selectedPlan.monthly;
+            const planName = selectedPlan.name;
+            const billingCycle = billing === 'yearly' ? 'Yearly' : 'Monthly';
+            processPayment(amount, planName, billingCycle);
+        });
+    }
+
+    // Net Banking Payment
+    const netbankingForm = document.getElementById('netbankingFormElement');
+    if (netbankingForm) {
+        netbankingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const bank = document.getElementById('bankSelect')?.value;
+            if (!bank) {
+                alert('Please select your bank');
+                return;
+            }
+            const { plan, billing } = getPlanFromURL();
+            const selectedPlan = planData[plan] || planData.pro;
+            const amount = billing === 'yearly' ? selectedPlan.yearly : selectedPlan.monthly;
+            const planName = selectedPlan.name;
+            const billingCycle = billing === 'yearly' ? 'Yearly' : 'Monthly';
+            processPayment(amount, planName, billingCycle);
+        });
+    }
+
+    function redirectToDashboard() {
+        window.location.href = 'dashboard.html';
+    }
+
+    // Close modal on outside click
+    const modal = document.getElementById('successModal');
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+        }
+    });
+
+    // Initialize order summary
+    updateOrderSummary();
+
+    // Mobile menu toggle (minimal for this page)
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    if (mobileBtn) {
+        mobileBtn.addEventListener('click', () => {
+            alert('Navigation: Home | Features | How It Works | Pricing | Contact');
+        });
+    }
+
+    // Set active state for forms
+    document.getElementById('cardForm').classList.add('active');
+    document.getElementById('upiForm').classList.remove('active');
+    document.getElementById('netbankingForm').classList.remove('active');
+</script>
+
+<style>
+    .payment-method-form {
+        display: none;
+    }
+    .payment-method-form.active {
+        display: block;
+    }
+    .method-tab {
+        cursor: pointer;
+    }
+</style>
+</body>
+</html>
